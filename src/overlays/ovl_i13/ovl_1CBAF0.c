@@ -1,5 +1,14 @@
 #include "global.h"
 
+extern s32 D_i13_802C8D80;
+extern s32 D_i13_802C8D84;
+extern s32 D_i13_802C8D70;
+extern s32 D_802C8E90;
+extern s32 D_802C8E94;
+extern s32 D_802C8E9C;
+
+void func_i13_802C82A4(s32 arg0);
+
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i13/ovl_1CBAF0/func_i13_802C5800.s")
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i13/ovl_1CBAF0/func_i13_802C5F6C.s")
@@ -16,7 +25,37 @@
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i13/ovl_1CBAF0/func_i13_802C6700.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i13/ovl_1CBAF0/func_i13_802C69CC.s")
+s32 func_i13_802C69CC(void) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (D_801CE65A->unk0 & 0xB000) {
+        if (D_i13_802C8D70 == 0) {
+            var_v1 = 5;
+            D_801CE640 = 9;
+            func_i13_802C82A4(4);
+        } else {
+            var_v1 = 1;
+            D_801CE640 = 2;
+        }
+    } else if (D_801CE65A->unk0 & 0x4000) {
+        var_v1 = 2;
+        D_801CE640 = 2;
+    } else if (D_801CE65A->unk0 & 0x200) {
+        var_v1 = 3;
+        D_i13_802C8D70 = D_i13_802C8D70 - 1;
+        if (D_i13_802C8D70 < 0) {
+            D_i13_802C8D70 = 1;
+        }
+    } else if (D_801CE65A->unk0 & 0x100) {
+        var_v1 = 4;
+        D_i13_802C8D70 = D_i13_802C8D70 + 1;
+        if (D_i13_802C8D70 >= 2) {
+            D_i13_802C8D70 = 0;
+        }
+    }
+    return var_v1;
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i13/ovl_1CBAF0/func_i13_802C6ABC.s")
 
@@ -58,10 +97,39 @@ void func_i13_802C7060(void) {
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i13/ovl_1CBAF0/func_i13_802C81AC.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i13/ovl_1CBAF0/func_i13_802C82A4.s")
+void func_i13_802C82A4(s32 arg0) {
+    D_i13_802C8D80 = 0;
+    D_i13_802C8D84 = 1;
+    D_802C8E90 = 0x1C;
+    D_802C8E94 = 0x44;
+    D_802C8E98 = 0;
+
+    switch (arg0) {
+        case 2:
+            D_802C8E9C = 5;
+            break;
+        case 3:
+            D_802C8E9C = 7;
+            break;
+        case 4:
+            D_802C8E9C = 8;
+            break;
+    }
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i13/ovl_1CBAF0/func_i13_802C832C.s")
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i13/ovl_1CBAF0/func_i13_802C8484.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i13/ovl_1CBAF0/func_i13_802C8CBC.s")
+void func_i13_802C8CBC(void) {
+    gPrevGameState = gGameState;
+    D_801CE630 = 0;
+    gGameState = 0x41;
+    D_801CE638 = 0xB;
+    D_801CE63C = 1;
+    D_801CE640 = 0;
+    D_801CE644 = 0;
+    D_800DAB1C = 0;
+    D_800D461C = 2;
+    FadeTransition_SetProps(1, 4, 0);
+}

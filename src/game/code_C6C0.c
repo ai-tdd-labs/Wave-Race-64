@@ -317,6 +317,7 @@ s32 func_80052E90(s32 arg0, UnkStruct_80052E90_arg1_s* arg1, s32 arg2, s32 arg3)
 s32 func_80053268(s32 arg0, UnkStruct_80052E90_arg1_s* arg1, s32 arg2, s32 arg3);
 Gfx* func_800687A4(Gfx* arg0);
 Gfx* func_800916B4(Gfx* arg0);
+Gfx* func_80067810(Gfx* arg0, s32 arg1, s32 arg2);
 void func_8005374C(UnkStruct_80052C6C_2* arg0, f32 t, UnkStruct_80052C6C_2* arg2, UnkStruct_80052C6C_2* arg3);
 void func_80053A5C(UnkStruct_80052E90_arg1_s* arg0, f32 arg1, UnkStruct_80052E90_arg1_s* arg2,
                    UnkStruct_80052E90_arg1_s* arg3);
@@ -1744,7 +1745,14 @@ void func_80062918(Vec3f* arg0) {
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/game/code_C6C0/func_80067810.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/game/code_C6C0/func_80067BFC.s")
+Gfx* func_80067BFC(Gfx* arg0, s32 arg1, s32 arg2) {
+    arg0 = func_80067810(arg0, arg1, arg2);
+    gSPEndDisplayList(arg0++);
+    if (D_80192690[arg2].unk16CC != 0) {
+        arg0 += 6;
+    }
+    return arg0;
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/game/code_C6C0/func_80067C6C.s")
 
@@ -1821,6 +1829,8 @@ void func_80069740(UnkStruct_80069740* arg0, UnkStruct_80069740* arg1) {
     *arg0 = *arg1;
 }
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/game/code_C6C0/func_8006977C.s")
+void func_8006977C(void* arg0, s32 arg1) {
+    *(Vec3f*) arg0 = *(Vec3f*) arg1;
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/game/code_C6C0/func_80069798.s")

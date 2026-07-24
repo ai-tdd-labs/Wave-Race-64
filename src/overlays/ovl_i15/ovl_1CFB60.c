@@ -1,5 +1,10 @@
 #include "global.h"
 
+void* func_80091DBC(Gfx*);
+Gfx* func_80093DBC(Gfx*, u16, u16, u16);
+Gfx* func_i15_802C602C(Gfx*);
+void func_i15_802C6C1C(void);
+
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i15/ovl_1CFB60/func_i15_802C5800.s")
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i15/ovl_1CFB60/func_i15_802C5CE8.s")
@@ -28,7 +33,29 @@ void func_i15_802C5EE4(s32 arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i15/ovl_1CFB60/func_i15_802C5F50.s")
+Gfx* func_i15_802C5F50(Gfx* arg0) {
+    if (D_801CE63C != 0) {
+        D_801CE63C = 0;
+        if (gGameState == 0x66) {
+            return func_80093DBC(arg0, 0xFF, 0xFF, 0xFF);
+        }
+    }
+
+    D_800DAB2C = 0;
+    arg0 = func_i15_802C602C(func_8009328C(func_80091DBC(arg0)));
+
+    if (gGameState == 0x66) {
+        func_i15_802C6C1C();
+    } else if (D_80228A16 == 1) {
+        if (D_801CE630 == 2) {
+            func_801EB180();
+        } else {
+            func_801EC9C8();
+        }
+    }
+
+    return arg0;
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i15/ovl_1CFB60/func_i15_802C602C.s")
 

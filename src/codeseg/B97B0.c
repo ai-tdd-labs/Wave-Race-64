@@ -12,13 +12,50 @@
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EBD28.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EBFE4.s")
+void func_801EBFE4(void) {
+    gPrevGameState = gGameState;
+    D_801CE630 = 0;
+    gGameState = 0x14;
+    D_801CE638 = 5;
+    D_801CE63C = 1;
+    D_801CE640 = 0;
+    D_801CE644 = 0;
+    D_800DAB1C = 0;
+    D_800D461C = 2;
+    gPlayers = ONE_PLAYER;
+    gCourseID = 1;
+    gRiderGameModes = 1;
+    D_801CE64C = 1;
+    gGameModeState = 0;
+    FadeTransition_SetProps(2, 4, 0);
+    func_801E6A4C(0, 0);
+    gCameraPerspective[0].viewMode = 1;
+    if (D_800DA9AC != 0) {
+        D_800DA9D0 = 0;
+    }
+    func_800C21F4(10, 0);
+    osViBlack(1);
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EC0D4.s")
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EC20C.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EC304.s")
+void func_801EC304(void) {
+    gPrevGameState = gGameState;
+    D_801CE630 = 0;
+    gGameState = 0x3C;
+    D_801CE638 = 7;
+    D_801CE63C = 1;
+    D_801CE640 = 0;
+    D_801CE644 = 0;
+    D_800DAB1C = 0;
+    D_800D461C = 2;
+    FadeTransition_SetProps(2, 4, 0);
+    func_801E6A4C(0, 0);
+    D_800E5134 = 0;
+    func_800C21F4(9, 0);
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EC3AC.s")
 
@@ -188,11 +225,64 @@ void func_801ECAF4(void) {
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801ECB98.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801ECE50.s")
+void func_801ECE50(void) {
+    gPrevGameState = gGameState;
+    D_801CE630 = 0;
+    gGameState = 0x36;
+    D_801CE638 = 0x12;
+    D_801CE63C = 1;
+    D_801CE640 = 0;
+    D_801CE644 = 0;
+    D_800DAB1C = 0;
+    D_800D461C = 2;
+    gPlayers = ONE_PLAYER;
+    FadeTransition_SetProps(4, 1, 0);
+    func_801E6A4C(0, 0);
+    gRiderGameModes = 1;
+    D_801CE64C = 1;
+    gGameModeState = 0;
+    gCameraPerspective->viewMode = 1;
+    osViBlack(true);
+}
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801ECF18.s")
+void func_801ECF18(void) {
+    gPrevGameState = gGameState;
+    D_801CE630 = 0;
+    gGameState = 0x38;
+    D_801CE638 = 0x16;
+    D_801CE63C = 1;
+    D_801CE640 = 0;
+    D_801CE644 = 0;
+    D_800DAB1C = 0;
+    D_800D461C = 2;
+    gPlayers = ONE_PLAYER;
+    gRiderGameModes = 1;
+    D_801CE64C = 1;
+    gGameModeState = 0;
+    func_80096960(2, 0, 1, 2, 3);
+    FadeTransition_SetProps(4, 1, 0);
+    func_801E6A4C(0, 0);
+    gCameraPerspective->viewMode = 1;
+    func_800C21F4(3, 0);
+    osViBlack(1);
+}
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801ED004.s")
+void func_801ED004(void) {
+    gPrevGameState = gGameState;
+    D_801CE630 = 0;
+    gGameState = 0x39;
+    D_801CE638 = 0x17;
+    D_801CE63C = 1;
+    D_801CE640 = 0;
+    D_801CE644 = 0;
+    D_800DAB1C = 0;
+    D_800D461C = 2;
+    gPlayers = ONE_PLAYER;
+    gRiderGameModes = 1;
+    D_801CE64C = 1;
+    gGameModeState = GMODE_STATE_0;
+    gCameraPerspective->viewMode = 1;
+}
 
 f32 func_801ED090(f32 arg0) {
     if ((arg0 < -1.0f) || (arg0 > 1.0f)) {
@@ -541,23 +631,81 @@ void func_801EDFFC(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3) {
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE040.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE228.s")
+void func_801EE040(MtxF_t arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4);
+
+void func_801EE228(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+    MtxF mtx;
+
+    func_801EE040((float(*)[4]) &mtx, arg1, arg2, arg3, arg4);
+
+    _MtxF_to_Mtx(&mtx, arg0);
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE274.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE46C.s")
+void func_801EE274(MtxF_t arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
+
+void func_801EE46C(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7) {
+    MtxF mtx;
+
+    func_801EE274((float(*)[4]) &mtx, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+
+    _MtxF_to_Mtx(&mtx, arg0);
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE4D0.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE698.s")
+void func_801EE4D0(MtxF_t arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
+
+void func_801EE698(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
+    MtxF mtx;
+
+    func_801EE4D0((float(*)[4]) &mtx, arg1, arg2, arg3, arg4, arg5, arg6);
+
+    _MtxF_to_Mtx(&mtx, arg0);
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE6F4.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE8C0.s")
+void func_801EE6F4(MtxF_t arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6);
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE91C.s")
+void func_801EE8C0(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
+    MtxF mtx;
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE97C.s")
+    func_801EE6F4((float(*)[4]) &mtx, arg1, arg2, arg3, arg4, arg5, arg6);
+
+    _MtxF_to_Mtx(&mtx, arg0);
+}
+
+void func_801EE91C(MtxF_t arg0, f32 x, f32 y, f32 z);
+
+void func_801EE91C(MtxF_t arg0, f32 x, f32 y, f32 z) {
+    arg0[0][0] = x;
+    arg0[1][1] = y;
+    arg0[2][2] = z;
+
+    arg0[1][0] = 0.0f;
+    arg0[2][0] = 0.0f;
+    arg0[0][1] = 0.0f;
+    arg0[2][1] = 0.0f;
+    arg0[0][2] = 0.0f;
+    arg0[1][2] = 0.0f;
+    arg0[0][3] = 0.0f;
+    arg0[1][3] = 0.0f;
+    arg0[2][3] = 0.0f;
+    arg0[3][0] = 0.0f;
+    arg0[3][1] = 0.0f;
+    arg0[3][2] = 0.0f;
+    arg0[3][3] = 1.0f;
+}
+
+void func_801EE97C(Mtx* arg0, f32 arg1, f32 arg2, f32 arg3) {
+    MtxF mtx;
+
+    func_801EE91C((float(*)[4]) &mtx, arg1, arg2, arg3);
+
+    _MtxF_to_Mtx(&mtx, arg0);
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B97B0/func_801EE9C0.s")
 

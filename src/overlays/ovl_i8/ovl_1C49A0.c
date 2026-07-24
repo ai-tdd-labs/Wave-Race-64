@@ -12,7 +12,20 @@
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i8/ovl_1C49A0/func_i8_802C6D58.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/overlays/ovl_i8/ovl_1C49A0/func_i8_802C6DA8.s")
+void func_i8_802C6DA8(void) {
+    s8* src;
+    s8* dest;
+
+    if (D_802C7564 > 0) {
+        src = &D_802C7548 + D_802C7564;
+        D_802C7564--;
+        dest = &D_802C7548 + D_802C7564;
+        while (*src != '\0') {
+            *dest++ = *src++;
+        }
+        *dest = '\0';
+    }
+}
 
 void func_i8_802C6E00(void) {
     if ((D_802C7548) != 0) {

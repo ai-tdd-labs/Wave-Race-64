@@ -4,11 +4,32 @@ void func_801E9858(Gfx*, s32, s32, s32, s32);
 extern f32 D_80226E24;
 extern s16 D_80226E28;
 
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    s32 unk4;
+    s32 unk8;
+    s16 unkC;
+    s16 unkE;
+    s16 unk10;
+} UnkStruct_80226E30;
+
+extern UnkStruct_80226E30 D_80226E30;
+extern UnkStruct_80226E30 D_80228A78;
+
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B66E0/func_801E80B0.s")
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B66E0/func_801E8800.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B66E0/func_801E8A84.s")
+extern void func_801E8B24(Gfx*, s32, s32, s32, s32);
+
+void func_801E8A84(Gfx* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6, u8 arg7,
+                   u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16,
+                   u8 arg17) {
+    arg0 = func_801E946C(arg0, arg5, (s32) arg6, (s32) arg7, (s32) arg8, (s32) arg9, (s32) arg10, (s32) arg11,
+                         (s32) arg12, (s32) arg13, (s32) arg14, (s32) arg15, (s32) arg16, (s32) arg17);
+    func_801E8B24(arg0, arg1, arg2, arg3, arg4);
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B66E0/func_801E8B24.s")
 
@@ -21,7 +42,14 @@ void func_801E92FC(Gfx* arg0, s32 arg1, char* buf, s32 arg3, s32 arg4, s32 arg5,
     func_801E9858(arg0, arg1, buf, arg3, arg4);
 }
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B66E0/func_801E93B4.s")
+void func_801E93B4(Gfx* arg0, s32 arg1, char* arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9,
+                   u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, f32 arg18) {
+    D_80226E24 = arg18;
+    arg0 = func_801E946C(arg0, arg5, (s32) arg6, (s32) arg7, (s32) arg8, (s32) arg9, (s32) arg10, (s32) arg11,
+                         (s32) arg12, (s32) arg13, (s32) arg14, (s32) arg15, (s32) arg16, (s32) arg17);
+    D_80226E28 = 1;
+    func_801E9858(arg0, arg1, arg2, arg3, arg4);
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B66E0/func_801E946C.s")
 
@@ -41,8 +69,21 @@ void func_801E92FC(Gfx* arg0, s32 arg1, char* buf, s32 arg3, s32 arg4, s32 arg5,
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B66E0/func_801EADB0.s")
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B66E0/func_801EAF78.s")
+void func_801EAF78(void) {
+    D_80228A78 = D_80226E30;
+}
 
-#pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B66E0/func_801EAFB4.s")
+void func_801EAFB4(void) {
+    if (D_80228A78.unk0 != 0) {
+        D_80228A78.unk4++;
+        if (D_80228A78.unk4 >= D_80228A78.unk8) {
+            D_80228A78.unk4 = 0;
+            D_80228A78.unk2++;
+            if (D_80228A78.unk2 == 4) {
+                D_80228A78.unk2 = 0;
+            }
+        }
+    }
+}
 
 #pragma GLOBAL_ASM("asm/us/rev1/nonmatchings/codeseg/B66E0/func_801EB00C.s")
